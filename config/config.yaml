@@ -40,6 +40,10 @@ data:
     - UFOs
     - Ufologists
     - Weather
+  # Статті-таблиці без зв'язного тексту (виявлено під час ручної перевірки)
+  exclude_title_patterns:
+    - "^List of minor planets"
+    - "^Meanings of minor planet names"
   min_chars: 100          # фільтр коротких документів після очищення
   max_docs: 10000
 

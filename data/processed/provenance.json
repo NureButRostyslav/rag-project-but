@@ -1,0 +1,29 @@
+{
+  "retrieved_at": "2026-12-08",
+  "files": {
+    "articles": {
+      "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/main/20231101.simple/train-00000-of-00001.parquet",
+      "file": "simplewiki-20231101.parquet",
+      "bytes": 156885218,
+      "sha256": "31bded16768a47c286becd292079122f5d7d4397a17b87d4250a00ccd581e6f0"
+    },
+    "page": {
+      "url": "https://dumps.wikimedia.org/simplewiki/20261201/simplewiki-20261201-page.sql.gz",
+      "file": "simplewiki-20261201-page.sql.gz",
+      "bytes": 33171254,
+      "sha256": "e6daf15a9dedb5c4a4e0b206e4b23fc3c55a11bf49df8b91efcc306ce40948ec"
+    },
+    "categorylinks": {
+      "url": "https://dumps.wikimedia.org/simplewiki/20261201/simplewiki-20261201-categorylinks.sql.gz",
+      "file": "simplewiki-20261201-categorylinks.sql.gz",
+      "bytes": 28898438,
+      "sha256": "65cc2b4cbe27a997d9b47173dd91118df94a1f1f92f683b927f80fe9b00e0509"
+    },
+    "linktarget": {
+      "url": "https://dumps.wikimedia.org/simplewiki/20261201/simplewiki-20261201-linktarget.sql.gz",
+      "file": "simplewiki-20261201-linktarget.sql.gz",
+      "bytes": 38343147,
+      "sha256": "09f9e775f6c12298d9429464f8d55e67697c0205765437158d136d631a38d6d6"
+    }
+  }
+}

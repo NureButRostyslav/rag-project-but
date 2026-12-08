@@ -1,0 +1,102 @@
+{
+  "categories_visited": 177,
+  "articles_in_category_tree": 2250,
+  "snapshot_articles_total": 241787,
+  "excluded_by_title": [
+    "List of minor planets: 108001–109000"
+  ],
+  "raw_docs": 1980,
+  "raw_chars": {
+    "count": 1980,
+    "sum": 2543746,
+    "mean": 1284.7,
+    "median": 757.0,
+    "min": 60,
+    "max": 23047
+  },
+  "raw_words": {
+    "count": 1980,
+    "sum": 422141,
+    "mean": 213.2,
+    "median": 124.5,
+    "min": 9,
+    "max": 3949
+  },
+  "cleaning_operations": {
+    "unicode_normalized": 338,
+    "html_removed": 9,
+    "wiki_markup_removed": 2,
+    "tail_sections_cut": 1560,
+    "category_lines_removed_docs": 403,
+    "category_lines_removed": 638,
+    "empty_parentheses_removed": 63
+  },
+  "dropped_short": 64,
+  "dropped_short_examples": [
+    "Jet Propulsion Laboratory",
+    "Earth-crosser asteroid",
+    "Oleg Kononenko",
+    "Selenography",
+    "Selenology",
+    "10239 Hermann",
+    "Aryabhata (satellite)",
+    "Coma Berenices",
+    "Lupus (constellation)",
+    "Indus (constellation)",
+    "Mensa (constellation)",
+    "Tucana",
+    "Delphinus (constellation)",
+    "Dorado (constellation)",
+    "Sextans"
+  ],
+  "dropped_duplicates": 0,
+  "clean_docs": 1916,
+  "clean_chars": {
+    "count": 1916,
+    "sum": 2309094,
+    "mean": 1205.2,
+    "median": 680.0,
+    "min": 100,
+    "max": 22144
+  },
+  "clean_words": {
+    "count": 1916,
+    "sum": 391747,
+    "mean": 204.5,
+    "median": 113.0,
+    "min": 14,
+    "max": 3879
+  },
+  "chunking": {
+    "tokenizer": "sentence-transformers/all-MiniLM-L6-v2",
+    "chunk_tokens": 200,
+    "overlap_tokens": 30
+  },
+  "chunks": 3752,
+  "chunk_tokens": {
+    "count": 3752,
+    "sum": 563542,
+    "mean": 150.2,
+    "median": 194.5,
+    "min": 19,
+    "max": 200
+  },
+  "chunk_words": {
+    "count": 3752,
+    "sum": 434366,
+    "mean": 115.8,
+    "median": 135.0,
+    "min": 14,
+    "max": 185
+  },
+  "chunks_per_doc": {
+    "count": 1916,
+    "sum": 3752,
+    "mean": 2.0,
+    "median": 1.0,
+    "min": 1,
+    "max": 34
+  },
+  "docs_single_chunk": 1199,
+  "elapsed_sec": 4.7
+}
