@@ -1,0 +1,120 @@
+# rag-project-but — AstroRAG
+
+**AstroRAG** — навчальна RAG-система (Retrieval-Augmented Generation), що відповідає на
+запитання з астрономії та космонавтики простою англійською мовою з посиланнями на
+уривки статей Simple English Wikipedia. Проєкт виконується в межах дисципліни
+«Технології розробки гібридних систем штучного інтелекту» (ХНУРЕ, 2026).
+
+## Сценарій використання (стисло)
+
+Цільовий користувач — учень старших класів або студент молодших курсів, який вивчає
+астрономію англійською мовою (рівень B1–B2), а також учитель, що готує матеріали до
+уроку. Користувач ставить фактичне запитання природною мовою, наприклад:
+
+> *Why does Mars look red?* · *How long does light from the Sun take to reach Earth?* ·
+> *Who was the first person to walk on the Moon?*
+
+Система знаходить релевантні уривки у проіндексованому корпусі та формує коротку
+відповідь (2–5 речень), кожне твердження якої підкріплене посиланням `[n]` на знайдений
+уривок. Якщо в корпусі немає відповіді, система чесно відмовляється відповідати.
+Повний опис сценарію та критеріїв якості — у [reports/lab-1/report.md](reports/lab-1/report.md).
+
+## Корпус даних
+
+| Параметр | Значення |
+|---|---|
+| Джерело текстів | [wikimedia/wikipedia](https://huggingface.co/datasets/wikimedia/wikipedia), конфігурація `20231101.simple` |
+| Обмеження предметної області | дерево категорій `Astronomy` (глибина 3) ∪ `Spaceflight` (глибина 2), SQL-дампи Wikimedia від 2026-12-01 |
+| Обсяг | ≈ 2 000 статей (1 981 стаття до очищення) |
+| Ліцензія | CC BY-SA 4.0 / GFDL (тексти Вікіпедії) |
+
+## Технологічний стек
+
+| Рішення | Вибір |
+|---|---|
+| Мова програмування | Python 3.11 |
+| Векторне сховище | FAISS (`faiss-cpu`), індекс HNSW, локально без сервера |
+| Модель ембедингів | `sentence-transformers/all-MiniLM-L6-v2` (384 виміри, CPU) |
+| Розріджений пошук | BM25 (`rank_bm25`) |
+| Модель генерації | Qwen2.5-3B-Instruct (`qwen2.5:3b`) через Ollama, локально |
+| Інтерфейс | CLI (`argparse`) |
+| Тестування | `pytest`, власні скрипти оцінювання |
+
+## Архітектура
+
+```mermaid
+flowchart TB
+  subgraph OFF["Офлайн-контур: підготовка та індексування"]
+    direction LR
+    SRC[("Simple English Wikipedia<br/>HF 20231101.simple")] --> ING["Пайплайн прийому даних<br/>(src/ingest)"]
+    ING --> CH[("chunks.jsonl")] --> EMB["Ембединги<br/>all-MiniLM-L6-v2"] --> VI[("FAISS HNSW")]
+    CH --> BM[("BM25")]
+  end
+  subgraph ON["Онлайн-контур: обробка запиту"]
+    direction LR
+    U(["Користувач"]) -- запит --> CLI["CLI"] --> RET["Ретривер<br/>dense + BM25 → RRF"] --> PR["Промпт"] --> LLM["Qwen2.5-3B<br/>(Ollama)"] --> VAL["Валідатор<br/>цитувань"]
+    VAL -- "відповідь + [n]" --> CLI
+  end
+  OFF ==> ON
+```
+
+Детальна діаграма: [reports/lab-1/architecture.png](reports/lab-1/architecture.png).
+
+## Встановлення
+
+1. Встановити [Python 3.11](https://www.python.org/downloads/) та [Git](https://git-scm.com/).
+2. Клонувати репозиторій і створити віртуальне середовище:
+
+   ```bash
+   git clone https://github.com/NureButRostyslav/rag-project-but.git
+   cd rag-project-but
+   python -m venv .venv
+   # Windows:
+   .venv\Scripts\activate
+   # Linux / macOS:
+   source .venv/bin/activate
+   ```
+
+3. Встановити залежності (CPU-збірка PyTorch достатня):
+
+   ```bash
+   pip install torch --index-url https://download.pytorch.org/whl/cpu
+   pip install -r requirements.txt
+   ```
+
+4. Встановити [Ollama](https://ollama.com/download) та завантажити модель генерації:
+
+   ```bash
+   ollama pull qwen2.5:3b
+   ```
+
+## Структура репозиторію
+
+```
+config/            конфігурація системи (config.yaml)
+src/common/        спільні утиліти (завантаження конфігурації)
+src/ingest/        прийом даних: завантаження, очищення, чанкування   (Лаб. 2)
+src/embeddings/    ембединги та векторний індекс FAISS                (Лаб. 3)
+src/retrieval/     щільний, BM25 та гібридний (RRF) пошук             (Лаб. 4)
+src/generation/    промпт, виклик Ollama, контракт цитування          (Лаб. 4)
+src/evaluation/    метрики та тестування                              (Лаб. 3, 5)
+tests/             оцінювальні набори та автотести
+reports/lab-N/     звіти з лабораторних робіт
+tools/             допоміжні скрипти (рендеринг діаграм, збирання звітів)
+```
+
+## План робіт
+
+| Теґ | Лабораторна робота | Стан |
+|---|---|---|
+| `lab-1` | Проєктування ПЗ: сценарій, корпус, стек, архітектура | ✅ |
+| `lab-2` | Збір даних: очищення, чанкування, data card | ⏳ |
+| `lab-3` | Векторні представлення: індекс FAISS, Recall@k | ⏳ |
+| `lab-4` | Алгоритми пошуку: BM25, RRF, генерація, контракт | ⏳ |
+| `lab-5` | Тестування: золотий набір, поведінкові та метаморфні тести | ⏳ |
+
+## Ліцензія даних
+
+Тексти статей Simple English Wikipedia розповсюджуються на умовах
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) та GFDL.
+Похідні дані (чанки) у цьому репозиторії успадковують ліцензію CC BY-SA 4.0.

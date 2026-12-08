@@ -1,0 +1,21 @@
+# Віртуальне середовище та кеші Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Сирі завантажені дані (відтворюються скриптом src/ingest/download.py)
+data/raw/
+
+# Проміжні та службові файли
+*.log
+.DS_Store
+Thumbs.db
+
+# PDF-версії звітів подаються на DL; у репозиторії зберігаються Markdown-джерела
+reports/**/*.pdf
+reports/**/*.docx
+~$*
+
+# Налаштування IDE
+.idea/

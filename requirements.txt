@@ -1,0 +1,17 @@
+# Python 3.11
+# PyTorch (CPU-збірка достатня для моделі ембедингів):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+rank_bm25>=0.2.2
+ollama>=0.4
+beautifulsoup4>=4.12
+pyarrow>=15
+numpy>=1.26
+requests>=2.31
+PyYAML>=6.0
+matplotlib>=3.8
+pytest>=8.0
+# Лише для збирання PDF-звітів (tools/build_report.py)
+python-docx>=1.1

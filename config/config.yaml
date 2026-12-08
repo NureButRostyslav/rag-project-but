@@ -1,0 +1,77 @@
+# Єдиний конфігураційний файл RAG-системи "AstroRAG".
+# Усі шляхи — відносно кореня репозиторію.
+
+project:
+  name: rag-project-but
+  title: "AstroRAG — довідковий RAG-помічник з астрономії та космонавтики"
+  language: en            # мова корпусу, запитів і відповідей
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  # Тексти статей: заморожений знімок Simple English Wikipedia (Hugging Face)
+  hf_dataset: wikimedia/wikipedia
+  hf_config: 20231101.simple
+  hf_file_url: https://huggingface.co/datasets/wikimedia/wikipedia/resolve/main/20231101.simple/train-00000-of-00001.parquet
+  # Належність статей до категорій: SQL-дампи Wikimedia (фіксована дата)
+  dump_date: "20261201"
+  dump_base_url: https://dumps.wikimedia.org/simplewiki
+  # Корені дерева категорій та глибина обходу
+  root_categories:
+    - {name: Astronomy, depth: 3}
+    - {name: Spaceflight, depth: 2}
+  # Піддерева, що не відповідають сценарію (художні твори, списки-таблиці тощо)
+  exclude_categories:
+    - Lists_of_meanings_of_minor_planet_names
+    - Lists_of_minor_planets
+    - Lists_of_minor_planets_by_name
+    - Lists_of_minor_planets_by_number
+    - Creation_myths
+    - Creationists
+    - Creator_deities
+    - Intelligent_design
+    - Fictional_extraterrestrial_characters
+    - Movies_about_astronauts
+    - Movies_about_extraterrestrial_life
+    - Movies_about_impact_events
+    - Television_series_about_extraterrestrial_life
+    - Video_games_about_extraterrestrial_life
+    - Video_games_about_impact_events
+    - UFOs
+    - Ufologists
+    - Weather
+  min_chars: 100          # фільтр коротких документів після очищення
+  max_docs: 10000
+
+chunking:
+  tokenizer: sentence-transformers/all-MiniLM-L6-v2
+  chunk_tokens: 200       # розмір чанка у токенах моделі ембедингів
+  overlap_tokens: 30      # перекриття 15 %
+
+embeddings:
+  model: sentence-transformers/all-MiniLM-L6-v2
+  batch_size: 64
+  normalize: true         # косинусна подібність = скалярний добуток
+  prepend_title: true     # "Назва статті: текст чанка" під час кодування
+
+index:
+  dir: index
+  type: hnsw              # flat | hnsw | ivf
+  hnsw_m: 32
+  hnsw_ef_construction: 200
+  hnsw_ef_search: 128
+  ivf_nlist: 64
+  ivf_nprobe: 8
+
+retrieval:
+  top_k: 5                # кількість чанків, що передаються в генерацію
+  candidates: 50          # глибина видачі кожного ретривера перед злиттям
+  rrf_k: 60               # параметр Reciprocal Rank Fusion
+
+generation:
+  provider: ollama
+  model: qwen2.5:3b
+  host: http://localhost:11434
+  temperature: 0.1
+  num_ctx: 4096
+  max_retries: 1          # повторна спроба при порушенні контракту цитування
