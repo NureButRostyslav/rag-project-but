@@ -1,0 +1,20 @@
+Запит: When did Voyager 2 visit Neptune?
+Режим пошуку: hybrid  |  Статус: відповідь з цитатами
+
+Відповідь:
+Voyager 2 visited Neptune on 25 August 1989 [3][4].
+
+Джерела:
+  [3] Neptune (chunk 558-1) – https://simple.wikipedia.org/wiki/Neptune
+  [4] Voyager 2 (chunk 67147-0) – https://simple.wikipedia.org/wiki/Voyager%202
+
+Знайдені чанки:
+  1. [67377-0] Exploration of Neptune  score=0.03279  (dense: #1, bm25: #1)
+  2. [67377-2] Exploration of Neptune  score=0.03151  (dense: #2, bm25: #5)
+  3. [558-1] Neptune  score=0.03151  (dense: #5, bm25: #2)
+  4. [67147-0] Voyager 2  score=0.03102  (dense: #6, bm25: #3)
+  5. [558-17] Neptune  score=0.03078  (dense: #4, bm25: #6)
+
+Час: пошук 0.02 с, генерація 3.16 с, спроб: 1
+
+Результат збережено у reports\lab-4\cli-example.json

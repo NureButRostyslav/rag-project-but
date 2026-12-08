@@ -115,6 +115,23 @@ python -m src.evaluation.recall                           # Recall@k на tests/
 На оцінювальному наборі з 25 запитів: **Recall@5 = 0,92, Recall@10 = 0,96** (деталі —
 [звіт Лаб. 3](reports/lab-3/report.md)).
 
+### Відповіді на запитання (Лабораторна 4)
+
+Потрібен запущений сервер Ollama з моделлю `qwen2.5:3b`.
+
+```bash
+python -m src.cli "Why is the surface of Mars red?"                 # гібридний пошук + генерація
+python -m src.cli "Who was the first woman in space?" --show-sources # показати всі знайдені чанки
+python -m src.cli "What is a quasar?" --mode dense --json-out out.json
+python -m src.cli "What is a quasar?" --retrieval-only --mode sparse # лише BM25, без генерації
+python -m src.retrieval.compare            # порівняння dense / BM25 / RRF на оцінювальному наборі
+python -m src.evaluation.run_examples      # демонстраційний прогін на 7 запитах
+```
+
+Відповідь повертається у форматі `{"answer": "... [n]", "citations": [...]}` і проходить
+перевірку контракту цитування (номери лише з 1..K, маркери [n] у тексті, коректна відмова);
+у разі порушення — одна повторна спроба, далі статус `uncertain`.
+
 ### Тести
 
 ```bash
@@ -143,7 +160,7 @@ tools/             допоміжні скрипти (рендеринг діа�
 | `lab-1` | Проєктування ПЗ: сценарій, корпус, стек, архітектура | ✅ |
 | `lab-2` | Збір даних: очищення, чанкування, data card | ✅ |
 | `lab-3` | Векторні представлення: індекс FAISS, Recall@k | ✅ |
-| `lab-4` | Алгоритми пошуку: BM25, RRF, генерація, контракт | ⏳ |
+| `lab-4` | Алгоритми пошуку: BM25, RRF, генерація, контракт | ✅ |
 | `lab-5` | Тестування: золотий набір, поведінкові та метаморфні тести | ⏳ |
 
 ## Ліцензія даних

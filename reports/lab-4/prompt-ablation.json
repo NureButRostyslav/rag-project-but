@@ -1,0 +1,22 @@
+{
+  "zero-shot": {
+    "queries": 25,
+    "first_attempt_ok": 8,
+    "first_attempt_ok_rate": 0.32,
+    "refusals": 0,
+    "errors": {
+      "the answer text has no [n] markers": 17
+    },
+    "mean_seconds": 6.17
+  },
+  "one-shot": {
+    "queries": 25,
+    "first_attempt_ok": 24,
+    "first_attempt_ok_rate": 0.96,
+    "refusals": 0,
+    "errors": {
+      "the answer text has no [n] markers": 1
+    },
+    "mean_seconds": 5.05
+  }
+}

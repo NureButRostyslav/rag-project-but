@@ -1,0 +1,121 @@
+{
+  "query": "When did Voyager 2 visit Neptune?",
+  "mode": "hybrid",
+  "status": "answered",
+  "answer": "Voyager 2 visited Neptune on 25 August 1989 [3][4].",
+  "citations": [
+    {
+      "n": 3,
+      "chunk_id": "558-1",
+      "title": "Neptune",
+      "url": "https://simple.wikipedia.org/wiki/Neptune"
+    },
+    {
+      "n": 4,
+      "chunk_id": "67147-0",
+      "title": "Voyager 2",
+      "url": "https://simple.wikipedia.org/wiki/Voyager%202"
+    }
+  ],
+  "retrieved": [
+    {
+      "rank": 1,
+      "chunk_id": "67377-0",
+      "score": 0.03279,
+      "title": "Exploration of Neptune",
+      "url": "https://simple.wikipedia.org/wiki/Exploration%20of%20Neptune",
+      "components": {
+        "dense": {
+          "rank": 1,
+          "score": 0.73834
+        },
+        "bm25": {
+          "rank": 1,
+          "score": 22.21281
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "chunk_id": "67377-2",
+      "score": 0.03151,
+      "title": "Exploration of Neptune",
+      "url": "https://simple.wikipedia.org/wiki/Exploration%20of%20Neptune",
+      "components": {
+        "dense": {
+          "rank": 2,
+          "score": 0.72282
+        },
+        "bm25": {
+          "rank": 5,
+          "score": 15.20231
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "chunk_id": "558-1",
+      "score": 0.03151,
+      "title": "Neptune",
+      "url": "https://simple.wikipedia.org/wiki/Neptune",
+      "components": {
+        "dense": {
+          "rank": 5,
+          "score": 0.65674
+        },
+        "bm25": {
+          "rank": 2,
+          "score": 19.37106
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "chunk_id": "67147-0",
+      "score": 0.03102,
+      "title": "Voyager 2",
+      "url": "https://simple.wikipedia.org/wiki/Voyager%202",
+      "components": {
+        "dense": {
+          "rank": 6,
+          "score": 0.64473
+        },
+        "bm25": {
+          "rank": 3,
+          "score": 15.90852
+        }
+      }
+    },
+    {
+      "rank": 5,
+      "chunk_id": "558-17",
+      "score": 0.03078,
+      "title": "Neptune",
+      "url": "https://simple.wikipedia.org/wiki/Neptune",
+      "components": {
+        "dense": {
+          "rank": 4,
+          "score": 0.68263
+        },
+        "bm25": {
+          "rank": 6,
+          "score": 14.17689
+        }
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "raw": "{\"answer\": \"Voyager 2 visited Neptune on 25 August 1989 [3][4].\", \"citations\": [3, 4]}",
+      "ok": true,
+      "errors": [],
+      "seconds": 3.16,
+      "output_tokens": 38
+    }
+  ],
+  "timing": {
+    "retrieval_s": 0.02,
+    "generation_s": 3.16,
+    "total_s": 3.18
+  }
+}
