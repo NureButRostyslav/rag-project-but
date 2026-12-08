@@ -103,6 +103,18 @@ python -m src.ingest.sample --n 10 # випадкова вибірка доку�
 `data/processed/chunks.jsonl` (3 752 чанки по ≤ 200 токенів). Опис корпусу — у
 [data card](reports/lab-2/data-card.md).
 
+### Векторний індекс і щільний пошук (Лабораторна 3)
+
+```bash
+python -m src.embeddings.build_index                      # кодування чанків + індекси FAISS (HNSW, Flat) → index/
+python -m src.embeddings.search "What is a quasar?" -k 5  # top-5 чанків з оцінками подібності
+python -m src.evaluation.recall                           # Recall@k на tests/eval-set.jsonl + експерименти
+```
+
+Індекс уже закомічено в `index/` (3 752 вектори розмірності 384, HNSW `M=32`, `efSearch=64`).
+На оцінювальному наборі з 25 запитів: **Recall@5 = 0,92, Recall@10 = 0,96** (деталі —
+[звіт Лаб. 3](reports/lab-3/report.md)).
+
 ### Тести
 
 ```bash
@@ -130,7 +142,7 @@ tools/             допоміжні скрипти (рендеринг діа�
 |---|---|---|
 | `lab-1` | Проєктування ПЗ: сценарій, корпус, стек, архітектура | ✅ |
 | `lab-2` | Збір даних: очищення, чанкування, data card | ✅ |
-| `lab-3` | Векторні представлення: індекс FAISS, Recall@k | ⏳ |
+| `lab-3` | Векторні представлення: індекс FAISS, Recall@k | ✅ |
 | `lab-4` | Алгоритми пошуку: BM25, RRF, генерація, контракт | ⏳ |
 | `lab-5` | Тестування: золотий набір, поведінкові та метаморфні тести | ⏳ |
 

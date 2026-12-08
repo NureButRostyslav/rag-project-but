@@ -16,6 +16,7 @@ Thumbs.db
 reports/**/*.pdf
 reports/**/*.docx
 ~$*
+index/experiments/
 
 # Налаштування IDE
 .idea/

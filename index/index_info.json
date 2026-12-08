@@ -1,0 +1,32 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dimension": 384,
+  "num_vectors": 3752,
+  "normalized": true,
+  "prepend_title": true,
+  "metric": "inner_product (cosine)",
+  "max_seq_length": 256,
+  "truncated_chunks": 0,
+  "encoding_seconds": 104.6,
+  "default_index": "hnsw",
+  "indexes": {
+    "flat": {
+      "file": "faiss_flat.index",
+      "bytes": 5763117,
+      "build_seconds": 0.0,
+      "params": {}
+    },
+    "hnsw": {
+      "file": "faiss_hnsw.index",
+      "bytes": 6781762,
+      "build_seconds": 0.87,
+      "params": {
+        "M": 32,
+        "efConstruction": 200,
+        "efSearch": 64
+      }
+    }
+  },
+  "embeddings_bytes": 5763200,
+  "metadata_bytes": 3503318
+}

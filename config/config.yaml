@@ -63,7 +63,7 @@ index:
   type: hnsw              # flat | hnsw | ivf
   hnsw_m: 32
   hnsw_ef_construction: 200
-  hnsw_ef_search: 128
+  hnsw_ef_search: 64      # насичення recall вже з 32 (Лаб. 3), запас ×2
   ivf_nlist: 64
   ivf_nprobe: 8
 

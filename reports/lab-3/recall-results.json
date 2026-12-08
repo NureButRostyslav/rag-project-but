@@ -1,0 +1,579 @@
+{
+  "eval_set_size": 25,
+  "num_vectors": 3752,
+  "main_config": {
+    "kind": "hnsw",
+    "M": 32,
+    "efSearch": 64,
+    "recall@1": 0.64,
+    "recall@3": 0.84,
+    "recall@5": 0.92,
+    "recall@10": 0.96,
+    "mrr": 0.757,
+    "strict_recall@5": 0.64,
+    "strict_recall@10": 0.76,
+    "ms_per_query": 0.038,
+    "ann_recall@10": 0.9998
+  },
+  "experiments": [
+    {
+      "config": "Flat (точний)",
+      "kind": "flat",
+      "params": {},
+      "recall@1": 0.64,
+      "recall@3": 0.84,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.757,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.76,
+      "ms_per_query": 0.076,
+      "ann_recall@10": 1.0
+    },
+    {
+      "config": "HNSW M=16, efSearch=4",
+      "kind": "hnsw",
+      "params": {
+        "M": 16,
+        "efSearch": 4
+      },
+      "recall@1": 0.6,
+      "recall@3": 0.8,
+      "recall@5": 0.88,
+      "recall@10": 0.92,
+      "mrr": 0.719,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.72,
+      "ms_per_query": 0.01,
+      "ann_recall@10": 0.915
+    },
+    {
+      "config": "HNSW M=16, efSearch=8",
+      "kind": "hnsw",
+      "params": {
+        "M": 16,
+        "efSearch": 8
+      },
+      "recall@1": 0.64,
+      "recall@3": 0.84,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.759,
+      "strict_recall@5": 0.68,
+      "strict_recall@10": 0.76,
+      "ms_per_query": 0.012,
+      "ann_recall@10": 0.978
+    },
+    {
+      "config": "HNSW M=16, efSearch=16",
+      "kind": "hnsw",
+      "params": {
+        "M": 16,
+        "efSearch": 16
+      },
+      "recall@1": 0.64,
+      "recall@3": 0.84,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.757,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.76,
+      "ms_per_query": 0.023,
+      "ann_recall@10": 0.9912
+    },
+    {
+      "config": "HNSW M=16, efSearch=32",
+      "kind": "hnsw",
+      "params": {
+        "M": 16,
+        "efSearch": 32
+      },
+      "recall@1": 0.64,
+      "recall@3": 0.84,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.757,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.76,
+      "ms_per_query": 0.025,
+      "ann_recall@10": 0.9978
+    },
+    {
+      "config": "HNSW M=16, efSearch=64",
+      "kind": "hnsw",
+      "params": {
+        "M": 16,
+        "efSearch": 64
+      },
+      "recall@1": 0.64,
+      "recall@3": 0.84,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.757,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.76,
+      "ms_per_query": 0.05,
+      "ann_recall@10": 0.9996
+    },
+    {
+      "config": "HNSW M=16, efSearch=128",
+      "kind": "hnsw",
+      "params": {
+        "M": 16,
+        "efSearch": 128
+      },
+      "recall@1": 0.64,
+      "recall@3": 0.84,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.757,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.76,
+      "ms_per_query": 0.049,
+      "ann_recall@10": 1.0
+    },
+    {
+      "config": "HNSW M=16, efSearch=256",
+      "kind": "hnsw",
+      "params": {
+        "M": 16,
+        "efSearch": 256
+      },
+      "recall@1": 0.64,
+      "recall@3": 0.84,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.757,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.76,
+      "ms_per_query": 0.084,
+      "ann_recall@10": 1.0
+    },
+    {
+      "config": "HNSW M=32, efSearch=4",
+      "kind": "hnsw",
+      "params": {
+        "M": 32,
+        "efSearch": 4
+      },
+      "recall@1": 0.6,
+      "recall@3": 0.8,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.7233,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.72,
+      "ms_per_query": 0.005,
+      "ann_recall@10": 0.9324
+    },
+    {
+      "config": "HNSW M=32, efSearch=8",
+      "kind": "hnsw",
+      "params": {
+        "M": 32,
+        "efSearch": 8
+      },
+      "recall@1": 0.6,
+      "recall@3": 0.8,
+      "recall@5": 0.88,
+      "recall@10": 0.92,
+      "mrr": 0.717,
+      "strict_recall@5": 0.6,
+      "strict_recall@10": 0.72,
+      "ms_per_query": 0.009,
+      "ann_recall@10": 0.9896
+    },
+    {
+      "config": "HNSW M=32, efSearch=16",
+      "kind": "hnsw",
+      "params": {
+        "M": 32,
+        "efSearch": 16
+      },
+      "recall@1": 0.64,
+      "recall@3": 0.84,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.757,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.76,
+      "ms_per_query": 0.009,
+      "ann_recall@10": 0.9974
+    },
+    {
+      "config": "HNSW M=32, efSearch=32",
+      "kind": "hnsw",
+      "params": {
+        "M": 32,
+        "efSearch": 32
+      },
+      "recall@1": 0.64,
+      "recall@3": 0.84,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.757,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.76,
+      "ms_per_query": 0.015,
+      "ann_recall@10": 0.9996
+    },
+    {
+      "config": "HNSW M=32, efSearch=64",
+      "kind": "hnsw",
+      "params": {
+        "M": 32,
+        "efSearch": 64
+      },
+      "recall@1": 0.64,
+      "recall@3": 0.84,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.757,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.76,
+      "ms_per_query": 0.024,
+      "ann_recall@10": 0.9998
+    },
+    {
+      "config": "HNSW M=32, efSearch=128",
+      "kind": "hnsw",
+      "params": {
+        "M": 32,
+        "efSearch": 128
+      },
+      "recall@1": 0.64,
+      "recall@3": 0.84,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.757,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.76,
+      "ms_per_query": 0.054,
+      "ann_recall@10": 0.9998
+    },
+    {
+      "config": "HNSW M=32, efSearch=256",
+      "kind": "hnsw",
+      "params": {
+        "M": 32,
+        "efSearch": 256
+      },
+      "recall@1": 0.64,
+      "recall@3": 0.84,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.757,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.76,
+      "ms_per_query": 0.073,
+      "ann_recall@10": 1.0
+    },
+    {
+      "config": "IVF nlist=64, nprobe=1",
+      "kind": "ivf",
+      "params": {
+        "nlist": 64,
+        "nprobe": 1
+      },
+      "recall@1": 0.44,
+      "recall@3": 0.6,
+      "recall@5": 0.68,
+      "recall@10": 0.68,
+      "mrr": 0.5313,
+      "strict_recall@5": 0.56,
+      "strict_recall@10": 0.68,
+      "ms_per_query": 0.01,
+      "ann_recall@10": 0.7308
+    },
+    {
+      "config": "IVF nlist=64, nprobe=2",
+      "kind": "ivf",
+      "params": {
+        "nlist": 64,
+        "nprobe": 2
+      },
+      "recall@1": 0.52,
+      "recall@3": 0.76,
+      "recall@5": 0.8,
+      "recall@10": 0.84,
+      "mrr": 0.648,
+      "strict_recall@5": 0.56,
+      "strict_recall@10": 0.68,
+      "ms_per_query": 0.007,
+      "ann_recall@10": 0.843
+    },
+    {
+      "config": "IVF nlist=64, nprobe=4",
+      "kind": "ivf",
+      "params": {
+        "nlist": 64,
+        "nprobe": 4
+      },
+      "recall@1": 0.56,
+      "recall@3": 0.76,
+      "recall@5": 0.84,
+      "recall@10": 0.92,
+      "mrr": 0.681,
+      "strict_recall@5": 0.6,
+      "strict_recall@10": 0.68,
+      "ms_per_query": 0.01,
+      "ann_recall@10": 0.929
+    },
+    {
+      "config": "IVF nlist=64, nprobe=8",
+      "kind": "ivf",
+      "params": {
+        "nlist": 64,
+        "nprobe": 8
+      },
+      "recall@1": 0.6,
+      "recall@3": 0.8,
+      "recall@5": 0.88,
+      "recall@10": 0.92,
+      "mrr": 0.717,
+      "strict_recall@5": 0.6,
+      "strict_recall@10": 0.72,
+      "ms_per_query": 0.034,
+      "ann_recall@10": 0.9714
+    },
+    {
+      "config": "IVF nlist=64, nprobe=16",
+      "kind": "ivf",
+      "params": {
+        "nlist": 64,
+        "nprobe": 16
+      },
+      "recall@1": 0.64,
+      "recall@3": 0.84,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.757,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.76,
+      "ms_per_query": 0.02,
+      "ann_recall@10": 0.9924
+    },
+    {
+      "config": "IVF nlist=64, nprobe=32",
+      "kind": "ivf",
+      "params": {
+        "nlist": 64,
+        "nprobe": 32
+      },
+      "recall@1": 0.64,
+      "recall@3": 0.84,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.757,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.76,
+      "ms_per_query": 0.038,
+      "ann_recall@10": 0.9996
+    },
+    {
+      "config": "IVF nlist=64, nprobe=64",
+      "kind": "ivf",
+      "params": {
+        "nlist": 64,
+        "nprobe": 64
+      },
+      "recall@1": 0.64,
+      "recall@3": 0.84,
+      "recall@5": 0.92,
+      "recall@10": 0.96,
+      "mrr": 0.757,
+      "strict_recall@5": 0.64,
+      "strict_recall@10": 0.76,
+      "ms_per_query": 0.067,
+      "ann_recall@10": 1.0
+    }
+  ],
+  "ablation_no_title": {
+    "config": "Flat, чанки без назви статті",
+    "recall@1": 0.68,
+    "recall@3": 0.88,
+    "recall@5": 0.96,
+    "recall@10": 0.96,
+    "mrr": 0.778,
+    "strict_recall@5": 0.64,
+    "strict_recall@10": 0.68,
+    "ms_per_query": 0.065
+  },
+  "per_query": [
+    {
+      "id": "q01",
+      "query": "Why is the surface of Mars red?",
+      "first_relevant_rank": 1,
+      "top1": "515-0",
+      "top1_title": "Mars"
+    },
+    {
+      "id": "q02",
+      "query": "How many minutes does sunlight need to get to Earth?",
+      "first_relevant_rank": 1,
+      "top1": "4322-7",
+      "top1_title": "Speed of light"
+    },
+    {
+      "id": "q03",
+      "query": "Who was the first person to walk on the Moon?",
+      "first_relevant_rank": 1,
+      "top1": "107799-3",
+      "top1_title": "Moon"
+    },
+    {
+      "id": "q04",
+      "query": "What is the difference between a meteor and a meteorite?",
+      "first_relevant_rank": 1,
+      "top1": "8093-0",
+      "top1_title": "Meteor"
+    },
+    {
+      "id": "q05",
+      "query": "How far is one light year in kilometers?",
+      "first_relevant_rank": 2,
+      "top1": "2143-1",
+      "top1_title": "Light year"
+    },
+    {
+      "id": "q06",
+      "query": "What is the giant storm on Jupiter called?",
+      "first_relevant_rank": 1,
+      "top1": "408-4",
+      "top1_title": "Jupiter"
+    },
+    {
+      "id": "q07",
+      "query": "Which moon of Saturn is the biggest?",
+      "first_relevant_rank": 1,
+      "top1": "802-0",
+      "top1_title": "Saturn"
+    },
+    {
+      "id": "q08",
+      "query": "When was the first artificial satellite launched?",
+      "first_relevant_rank": 1,
+      "top1": "18867-0",
+      "top1_title": "Satellite (artificial)"
+    },
+    {
+      "id": "q09",
+      "query": "Who was the first human to travel into space?",
+      "first_relevant_rank": 1,
+      "top1": "4783-0",
+      "top1_title": "Astronaut"
+    },
+    {
+      "id": "q10",
+      "query": "Why is Pluto no longer called a planet?",
+      "first_relevant_rank": 2,
+      "top1": "241636-6",
+      "top1_title": "Pluto"
+    },
+    {
+      "id": "q11",
+      "query": "What happens during a solar eclipse?",
+      "first_relevant_rank": 3,
+      "top1": "27722-1",
+      "top1_title": "Solar eclipse"
+    },
+    {
+      "id": "q12",
+      "query": "Why can the Hubble telescope see more clearly than telescopes on the ground?",
+      "first_relevant_rank": 1,
+      "top1": "3944-0",
+      "top1_title": "Hubble Space Telescope"
+    },
+    {
+      "id": "q13",
+      "query": "How old is the universe?",
+      "first_relevant_rank": 1,
+      "top1": "400923-2",
+      "top1_title": "Observable universe"
+    },
+    {
+      "id": "q14",
+      "query": "How heavy would a teaspoon of neutron star material be?",
+      "first_relevant_rank": 1,
+      "top1": "26182-0",
+      "top1_title": "Neutron star"
+    },
+    {
+      "id": "q15",
+      "query": "What are comets made of?",
+      "first_relevant_rank": 1,
+      "top1": "168-0",
+      "top1_title": "Comet"
+    },
+    {
+      "id": "q16",
+      "query": "What is the tallest volcano in the Solar System?",
+      "first_relevant_rank": 1,
+      "top1": "171435-0",
+      "top1_title": "Olympus Mons"
+    },
+    {
+      "id": "q17",
+      "query": "Which planet is nearest to the Sun?",
+      "first_relevant_rank": 7,
+      "top1": "1011722-0",
+      "top1_title": "Kepler-69b"
+    },
+    {
+      "id": "q18",
+      "query": "Which rocket carried Apollo 11 to the Moon?",
+      "first_relevant_rank": 1,
+      "top1": "116865-1",
+      "top1_title": "Apollo 11"
+    },
+    {
+      "id": "q19",
+      "query": "What was the name of the first dog to orbit the Earth?",
+      "first_relevant_rank": 1,
+      "top1": "207552-0",
+      "top1_title": "Laika"
+    },
+    {
+      "id": "q20",
+      "query": "Who discovered the four large moons of Jupiter?",
+      "first_relevant_rank": 1,
+      "top1": "63231-0",
+      "top1_title": "List of Jupiter's moons"
+    },
+    {
+      "id": "q21",
+      "query": "What is a black hole?",
+      "first_relevant_rank": 2,
+      "top1": "818987-0",
+      "top1_title": "Stellar black hole"
+    },
+    {
+      "id": "q22",
+      "query": "What is left after a supernova explosion?",
+      "first_relevant_rank": 5,
+      "top1": "24914-0",
+      "top1_title": "Supernova"
+    },
+    {
+      "id": "q23",
+      "query": "When was Voyager 1 launched?",
+      "first_relevant_rank": 2,
+      "top1": "80969-0",
+      "top1_title": "Voyager program"
+    },
+    {
+      "id": "q24",
+      "query": "How long can astronauts live on the International Space Station?",
+      "first_relevant_rank": 4,
+      "top1": "76971-0",
+      "top1_title": "Space station"
+    },
+    {
+      "id": "q25",
+      "query": "Who was the first woman to fly in space?",
+      "first_relevant_rank": null,
+      "top1": "934863-0",
+      "top1_title": "Svetlana Savitskaya"
+    }
+  ]
+}
