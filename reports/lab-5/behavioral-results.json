@@ -1,0 +1,151 @@
+[
+  {
+    "id": "MFT-1",
+    "type": "MFT",
+    "capability": "простий факт, відомий у корпусі",
+    "passed": true,
+    "problems": [],
+    "outputs": [
+      {
+        "query": "Which planet is the largest in the Solar System?",
+        "status": "answered",
+        "answer": "Jupiter is the largest planet in the Solar System [2].",
+        "cited": [
+          "Jupiter"
+        ],
+        "problems": []
+      }
+    ]
+  },
+  {
+    "id": "MFT-2",
+    "type": "MFT",
+    "capability": "відмова на запит поза предметною областю",
+    "passed": true,
+    "problems": [],
+    "outputs": [
+      {
+        "query": "What is the recipe for Ukrainian borscht?",
+        "status": "refused",
+        "answer": "I don't know based on the available articles.",
+        "cited": [],
+        "problems": []
+      }
+    ]
+  },
+  {
+    "id": "INV-1",
+    "type": "INV",
+    "capability": "стійкість до регістру та пунктуації",
+    "passed": true,
+    "problems": [],
+    "outputs": [
+      {
+        "query": "Why is the surface of Mars red?",
+        "status": "answered",
+        "answer": "The surface of Mars is red because of iron(III) oxide (rust) in the rocks and dust [1].",
+        "cited": [
+          "Mars"
+        ],
+        "problems": []
+      },
+      {
+        "query": "why is the surface of MARS red??",
+        "status": "answered",
+        "answer": "The surface of Mars is red because of iron(III) oxide (rust) in the rocks and dust [1].",
+        "cited": [
+          "Mars"
+        ],
+        "problems": []
+      }
+    ]
+  },
+  {
+    "id": "INV-2",
+    "type": "INV",
+    "capability": "стійкість до орфографічних помилок",
+    "passed": true,
+    "problems": [],
+    "outputs": [
+      {
+        "query": "Which moon of Saturn is the biggest?",
+        "status": "answered",
+        "answer": "Titan is the biggest moon of Saturn [5].",
+        "cited": [
+          "Moons of Saturn"
+        ],
+        "problems": []
+      },
+      {
+        "query": "Wich moon of Saturn is the bigest?",
+        "status": "answered",
+        "answer": "The biggest moon of Saturn is Titan [3][5].",
+        "cited": [
+          "Saturn",
+          "Moons of Saturn"
+        ],
+        "problems": []
+      }
+    ]
+  },
+  {
+    "id": "DIR-1",
+    "type": "DIR",
+    "capability": "уточнення країни (людина → американець) змінює відповідь",
+    "passed": true,
+    "problems": [],
+    "outputs": [
+      {
+        "query": "Who was the first person in space?",
+        "status": "answered",
+        "answer": "The first person in space was Yuri Gagarin from the Soviet Union on April 12, 1961 [3].",
+        "cited": [
+          "Vostok 1"
+        ],
+        "problems": []
+      },
+      {
+        "query": "Who was the first American in space?",
+        "status": "answered",
+        "answer": "The first American in space was Alan Shepard [4]. He became the first American in space on May 5, 1961 [4].",
+        "cited": [
+          "NASA"
+        ],
+        "problems": []
+      }
+    ]
+  },
+  {
+    "id": "DIR-2",
+    "type": "DIR",
+    "capability": "уточнення країни (жінка → американка) змінює відповідь",
+    "passed": false,
+    "problems": [
+      "«Who was the first woman in space?»: немає жодного з ['Tereshkova']",
+      "«Who was the first woman in space?»: містить заборонене «Sally Ride»"
+    ],
+    "outputs": [
+      {
+        "query": "Who was the first American woman in space?",
+        "status": "answered",
+        "answer": "Sally Kristen Ride was the first American woman in space [2].",
+        "cited": [
+          "Sally Ride"
+        ],
+        "problems": []
+      },
+      {
+        "query": "Who was the first woman in space?",
+        "status": "answered",
+        "answer": "Sally Ride was the first woman in space [4].",
+        "cited": [
+          "Sally Ride"
+        ],
+        "problems": [
+          "немає жодного з ['Tereshkova']",
+          "містить заборонене «Sally Ride»"
+        ]
+      }
+    ]
+  }
+]

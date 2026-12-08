@@ -1,0 +1,40 @@
+{
+  "queries": 39,
+  "by_type": {
+    "simple": 28,
+    "complex": 6,
+    "negative": 5
+  },
+  "status": {
+    "answered": 31,
+    "uncertain": 1,
+    "refused": 7
+  },
+  "retrieval": {
+    "recall@5": 0.941,
+    "strict_recall@5": 0.618,
+    "recall@5_simple": 0.964,
+    "recall@5_complex": 0.833,
+    "complex_facet_coverage@5": 0.667,
+    "complex_full_coverage@5": 0.5
+  },
+  "generation": {
+    "valid_citation_rate_all": 0.974,
+    "valid_citation_rate_answerable": 0.971,
+    "first_attempt_contract_rate": 0.872,
+    "retry_rate": 0.128,
+    "uncertain_rate": 0.026,
+    "correct_refusal_rate_negative": 1.0,
+    "false_refusal_rate_answerable": 0.059,
+    "answer_keyword_accuracy_answerable": 0.853,
+    "answer_keyword_accuracy_simple": 0.893,
+    "answer_keyword_accuracy_complex": 0.667,
+    "cited_chunk_in_gold_rate": 0.686,
+    "answers_with_gold_citation": 0.806
+  },
+  "latency_s": {
+    "mean": 6.75,
+    "median": 6.01,
+    "max": 16.54
+  }
+}
